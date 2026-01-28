@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Examination System</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="container">
+            <div class="login-card">
+                <div class="logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <rect width="60" height="60" rx="12" fill="#4F46E5"/>
+                        <path d="M20 30L27 37L40 24" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h1>Online Examination System</h1>
+                <p class="subtitle">Enter your credentials to continue</p>
+                
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="candidateId">Candidate ID</label>
+                        <input type="text" id="candidateId" placeholder="Enter your ID" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-large">
+                        Login
+                    </button>
+                </form>
+                
+                <div class="info-text">
+                    <p>Demo credentials: ID: <strong>EXAM001</strong> | Password: <strong>test123</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Permission Page -->
+    <div id="permissionPage" class="page">
+        <div class="container">
+            <div class="permission-card">
+                <div class="header">
+                    <div class="logo-small">
+                        <svg width="40" height="40" viewBox="0 0 60 60" fill="none">
+                            <rect width="60" height="60" rx="12" fill="#4F46E5"/>
+                            <path d="M20 30L27 37L40 24" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h1>Grant Permissions</h1>
+                    <p class="subtitle">We need the following permissions to proceed with the exam</p>
+                </div>
+
+                <div class="permissions-list">
+                    <!-- Camera Permission -->
+                    <div class="permission-item" data-permission="camera">
+                        <div class="permission-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M23 7l-7 5 7 5V7z"/>
+                                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                            </svg>
+                        </div>
+                        <div class="permission-info">
+                            <h3>Camera Access</h3>
+                            <p>Required for identity verification and proctoring during the exam</p>
+                        </div>
+                        <div class="permission-status">
+                            <span class="status-badge pending">Pending</span>
+                        </div>
+                    </div>
+
+                    <!-- Microphone Permission -->
+                    <div class="permission-item" data-permission="microphone">
+                        <div class="permission-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                <line x1="12" y1="19" x2="12" y2="23"/>
+                                <line x1="8" y1="23" x2="16" y2="23"/>
+                            </svg>
+                        </div>
+                        <div class="permission-info">
+                            <h3>Microphone Access</h3>
+                            <p>Required to detect background noise and voice-based interactions</p>
+                        </div>
+                        <div class="permission-status">
+                            <span class="status-badge pending">Pending</span>
+                        </div>
+                    </div>
+
+                    <!-- Location Permission -->
+                    <div class="permission-item" data-permission="location">
+                        <div class="permission-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div class="permission-info">
+                            <h3>Location Access</h3>
+                            <p>Required to verify your geographical presence and prevent fraud</p>
+                        </div>
+                        <div class="permission-status">
+                            <span class="status-badge pending">Pending</span>
+                        </div>
+                    </div>
+
+                    <!-- Fullscreen Permission -->
+                    <div class="permission-item" data-permission="fullscreen">
+                        <div class="permission-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                            </svg>
+                        </div>
+                        <div class="permission-info">
+                            <h3>Fullscreen Mode</h3>
+                            <p>Required to prevent tab switching and ensure exam integrity</p>
+                        </div>
+                        <div class="permission-status">
+                            <span class="status-badge pending">Pending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="requestPermissionsBtn" class="btn btn-secondary btn-large">
+                        Request All Permissions
+                    </button>
+                    <button id="startExamBtn" class="btn btn-primary btn-large" disabled>
+                        Start Exam
+                    </button>
+                </div>
+
+                <div id="errorMessage" class="error-message hidden"></div>
+                
+                <div class="help-text">
+                    <p>Having trouble? Make sure your browser supports these features and hasn't blocked permissions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Video Preview Modal -->
+        <div id="videoPreview" class="video-preview hidden">
+            <video id="previewVideo" autoplay muted></video>
+            <div class="preview-label">Camera Preview</div>
+        </div>
+    </div>
+
+    <!-- Exam Page -->
+    <div id="examPage" class="page">
+        <div class="exam-container">
+            <div class="exam-header">
+                <div class="exam-info">
+                    <h2>Mathematics Final Exam</h2>
+                    <p>Duration: 60 minutes</p>
+                </div>
+                <div class="exam-timer">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span id="timer">60:00</span>
+                </div>
+            </div>
+
+            <div class="exam-warning">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <span>You are being monitored. Do not exit fullscreen or switch tabs.</span>
+            </div>
+
+            <div class="exam-content">
+                <div class="question-card">
+                    <h3>Question 1 of 10</h3>
+                    <p class="question-text">What is the value of π (pi) to two decimal places?</p>
+                    
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="a">
+                            <span>3.12</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="b">
+                            <span>3.14</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="c">
+                            <span>3.16</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="d">
+                            <span>3.18</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="exam-navigation">
+                    <button class="btn btn-secondary">Previous</button>
+                    <button class="btn btn-primary">Next</button>
+                </div>
+            </div>
+
+            <!-- Proctoring Indicator -->
+            <div class="proctoring-indicator">
+                <div class="indicator-dot"></div>
+                <span>Recording</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
